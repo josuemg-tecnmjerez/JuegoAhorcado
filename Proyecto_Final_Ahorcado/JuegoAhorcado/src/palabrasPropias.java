@@ -2,6 +2,7 @@
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,17 +14,16 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class palabrasPropias {
 
-    private static final String NOMBRE_ARCHIVO = "PalabrasUsuario.txt";
+    private static final String NOMBRE_ARCHIVO = "palabras.txt";
     private final Path rutaArchivo;
 
     public palabrasPropias() throws IOException {
-        this.rutaArchivo = Paths.get("src", NOMBRE_ARCHIVO);
-        Files.write(
-                rutaArchivo,
-                new byte[0],
-                StandardOpenOption.CREATE,
-                StandardOpenOption.APPEND
-        );
+        this.rutaArchivo = Paths.get("JuegoAhorcado", "src", NOMBRE_ARCHIVO);
+        File archivo = rutaArchivo.toFile();
+
+        if (!archivo.exists()) {
+            archivo.createNewFile();
+        }
     }
 
     public void agregarPalabra(String palabra) throws IOException {

@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.io.IOException;
 
-// ...
+
 
 
 public class App{
@@ -17,7 +17,7 @@ public class App{
     public static final String RESET = "\u001B[0m";
 
     public static void main(String[] args) {
-        ArchivoPalabras archivo = new ArchivoPalabras("/home/josue/Documentos/JavaPersonal/SESION21/Proyecto_Final_Ahorcado/src/PalabrasJuegoAhorcado.txt");
+        ArchivoPalabras archivo = new ArchivoPalabras("JuegoAhorcado/src/PalabrasJuegoAhorcado.txt");
         
         Scanner sc = new Scanner(System.in);
         String nombreUser;
@@ -48,6 +48,7 @@ public class App{
             System.out.println(ROJO + "3. Salir😰" + RESET);
 
             Opcion = sc.nextInt();
+            
 
             switch (Opcion) {
             case 1:
@@ -166,7 +167,7 @@ public class App{
                             palabrasPropias palabrasUsuario = new palabrasPropias();
                             palabrasUsuario.leerArchivo();
                         } catch (IOException e) {
-                            System.out.println("No se pudo crear o leer PalabrasUsuario.txt: "
+                            System.out.println("No se pudo crear o leer palabras.txt: "
                                     + e.getMessage());
                         }
                         break;
@@ -210,7 +211,7 @@ public class App{
                     case 3:
                         try {
                             new EliminarPalabras().eliminarTodas();
-                            System.out.println("Se eliminaron todas las palabras de PalabrasUsuario.txt.");
+                            System.out.println("Se eliminaron todas las palabras de palabras.txt.");
                         } catch (IOException e) {
                             System.out.println("No se pudieron eliminar las palabras: "
                                     + e.getMessage());
@@ -227,7 +228,7 @@ public class App{
                          case 5:
 
             try {
-        ArchivoPalabras archivoUsuario = new ArchivoPalabras("src/PalabrasUsuario.txt");
+        palabrasPropias archivoUsuario = new palabrasPropias();
 
         String palabraSecreta = archivoUsuario.elegirPalabra();
         char[] progreso = palabraSecreta.toCharArray();

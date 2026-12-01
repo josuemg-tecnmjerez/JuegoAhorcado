@@ -7,7 +7,7 @@ import java.nio.file.StandardOpenOption;
 public class EliminarPalabras {
 
     private static final Path RUTA_ARCHIVO =
-            Paths.get("src", "PalabrasUsuario.txt");
+            Paths.get("JuegoAhorcado", "src", "palabras.txt");
 
     public void eliminarTodas() throws IOException {
         Files.write(
