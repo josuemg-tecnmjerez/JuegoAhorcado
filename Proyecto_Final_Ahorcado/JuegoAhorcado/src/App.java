@@ -1,7 +1,5 @@
 import java.util.Scanner;
-import java.util.Set;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.Locale;
 import java.io.IOException;
 
@@ -66,7 +64,7 @@ public class App{
             }
         }
 
-        Set<Character> letrasIntentadas = new HashSet<>();
+        EstructuraPila letrasIntentadas = new EstructuraPila();
         int vidas = 10;
                 
            
@@ -88,6 +86,8 @@ public class App{
                 
                 System.out.println("Palabra: " + String.valueOf(progreso));
                 System.out.println("Vidas restantes: " + vidas);
+                System.out.print("Alfabeto (* = ya usada): ");
+                letrasIntentadas.mostrarAlfabeto();
                 System.out.println("Ingresa una sola letra.");
                 
 
@@ -102,10 +102,11 @@ public class App{
             continue;
             }
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
-            if (!letrasIntentadas.add(letra)) {
+            if (letrasIntentadas.contiene(letra)) {
                 System.out.println("Ya intentaste esa letra.");
                 continue;
             }
+            letrasIntentadas.apilar(letra);
 
 
             //Si la letra encontrada es incorrecta que mande un false a
@@ -241,7 +242,7 @@ public class App{
             }
         }
 
-        Set<Character> letrasIntentadas = new HashSet<>();
+        EstructuraPila letrasIntentadas = new EstructuraPila();
         int vidas = 10;
                 
            
@@ -263,6 +264,8 @@ public class App{
                 
                 System.out.println("Palabra: " + String.valueOf(progreso));
                 System.out.println("Vidas restantes: " + vidas);
+                System.out.print("Alfabeto (* = ya usada): ");
+                letrasIntentadas.mostrarAlfabeto();
                 System.out.println("Ingresa una sola letra.");
                 
 
@@ -277,10 +280,11 @@ public class App{
             continue;
             }
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
-            if (!letrasIntentadas.add(letra)) {
+            if (letrasIntentadas.contiene(letra)) {
                 System.out.println("Ya intentaste esa letra.");
                 continue;
             }
+            letrasIntentadas.apilar(letra);
 
 
             //Si la letra encontrada es incorrecta que mande un false a
