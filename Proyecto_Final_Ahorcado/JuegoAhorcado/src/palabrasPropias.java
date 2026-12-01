@@ -14,7 +14,11 @@ public class palabrasPropias {
     private final String rutaArchivo;
 
     public palabrasPropias() throws IOException {
-        this.rutaArchivo = "JuegoAhorcado/src/" + NOMBRE_ARCHIVO;
+        this(NOMBRE_ARCHIVO);
+    }
+
+    public palabrasPropias(String nombreArchivo) throws IOException {
+        this.rutaArchivo = "JuegoAhorcado/src/" + nombreArchivo;
         File archivo = new File(rutaArchivo);
 
         if (!archivo.exists()) {

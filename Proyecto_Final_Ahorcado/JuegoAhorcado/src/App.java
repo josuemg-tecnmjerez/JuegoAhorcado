@@ -145,9 +145,9 @@ public class App{
         }
 //Si el progreso es igual a palabra secreta enconces ganaste, y si no, perdiste
         if (String.valueOf(progreso).equals(palabraSecreta)) {
-            System.out.println(VERDE + "¡Ganaste! La palabra era: " + palabraSecreta + RESET);
+            System.out.println(VERDE + "¡Ganaste!" + RESET);
         } else {
-           System.out.println(AZUL +"La palabra secreta es 🔎 ✅"+ palabraSecreta+  RESET);
+           System.out.println(ROJO + "Se acabaron tus oportunidades." + RESET);
 
 
 
@@ -158,7 +158,7 @@ public class App{
            
 
 
-        } catch (IOException e) {
+        } catch (IOException | IllegalStateException e) {
             System.out.println("No se pudieron cargar las palabras: " + e.getMessage());
         }
 
@@ -179,39 +179,53 @@ public class App{
 
                 switch (seleccionManual) {
                     case 1:
-                        try {                            
-                            System.out.println("Leer palabras en Espa;ol");
-                            System.out.println("1.Espa;ol");
-                            System.out.println("2.Ingles");
+                        try {
+                            System.out.println("Leer palabras de:");
+                            System.out.println("1. Español");
+                            System.out.println("2. Inglés");
+                            if (!sc.hasNextInt()) {
+                                sc.next();
+                                System.out.println("Selecciona una opción válida.");
+                                break;
+                            }
                             ingEsp = sc.nextInt();
-                            
-                            
-                            if(ingEsp==1){
-                                palabrasPropias palabrasUsuario = new palabrasPropias();
-                            palabrasUsuario.leerArchivo();}
-                            else if (ingEsp==2){
-                                palabrasPropias PalabrasIngles = new palabrasPropias();
-
-                                PalabrasIngles.leerArchivo();
-
+                            if (ingEsp == 1) {
+                                new palabrasPropias().leerArchivo();
+                            } else if (ingEsp == 2) {
+                                new palabrasPropias("PalabrasIngles.txt").leerArchivo();
+                            } else {
+                                System.out.println("Selecciona 1 o 2.");
                             }
                         } catch (IOException e) {
-                            System.out.println("No se pudo crear o leer palabras.txt: "
+                            System.out.println("No se pudo crear o leer el archivo: "
                                     + e.getMessage());
                         }
                         break;
 
                     case 2:
                         try {
-                            System.out.println("Agregar palabras en Espa;ol");
-                            System.out.println("1.Espa;ol");
-                            System.out.println("2.Ingles");
+                            System.out.println("Agregar palabras en:");
+                            System.out.println("1. Español");
+                            System.out.println("2. Inglés");
+                            if (!sc.hasNextInt()) {
+                                sc.next();
+                                System.out.println("Selecciona una opción válida.");
+                                break;
+                            }
                             ingEsp = sc.nextInt();
-                            sc.nextLine();//Limpiar buffer
-                            if(ingEsp==1){
-                            palabrasPropias palabrasUsuario  = new palabrasPropias();
-                            
+                            sc.nextLine();
+                            if (ingEsp != 1 && ingEsp != 2) {
+                                System.out.println("Selecciona 1 o 2.");
+                                break;
+                            }
 
+                            palabrasPropias palabrasUsuario;
+                            if (ingEsp == 1) {
+                                palabrasUsuario = new palabrasPropias();
+                            } else {
+                                palabrasUsuario =
+                                        new palabrasPropias("PalabrasIngles.txt");
+                            }
 
                             System.out.print("¿Cuántas palabras quieres agregar? ");
                             if (!sc.hasNextInt()) {
@@ -241,45 +255,6 @@ public class App{
                                 palabrasUsuario.agregarPalabra(palabraUsuario);
                             }
                             System.out.println("Se guardaron las palabras. Volviendo al menú principal.");
-                        }else if (ingEsp==2){
-                            palabrasPropias PalabrasIngles  = new palabrasPropias();
-                            
-
-
-                            System.out.print("¿Cuántas palabras quieres agregar? ");
-                            if (!sc.hasNextInt()) {
-                                sc.next();
-                                sc.nextLine();
-                                System.out.println("Ingresa una cantidad válida.");
-                                break;
-                            }
-
-                            int cantidadPalabras = sc.nextInt();
-                            if (cantidadPalabras <= 0) {
-                                System.out.println("La cantidad debe ser mayor que cero.");
-                                break;
-                            }
-
-                            sc.nextLine();
-                            for (int i = 1; i <= cantidadPalabras; i++) {
-                                String palabraUsuario;
-                                do {
-                                    System.out.print("Escribe la palabra " + i + " de "
-                                            + cantidadPalabras + ": ");
-                                    palabraUsuario = sc.nextLine().trim();
-                                    if (palabraUsuario.isEmpty()) {
-                                        System.out.println("La palabra no puede quedar vacía.");
-                                    }
-                                } while (palabraUsuario.isEmpty());
-                                PalabrasIngles.agregarPalabra(palabraUsuario);
-                            }
-                            System.out.println("Se guardaron las palabras. Volviendo al menú principal.");
-
-                        } 
-
-
-
-
                         } catch (IOException | IllegalArgumentException e) {
                             System.out.println("No se pudieron guardar las palabras: "
                                     + e.getMessage());
@@ -287,8 +262,26 @@ public class App{
                         break;
                     case 3:
                         try {
-                            new EliminarPalabras().eliminarTodas();
-                            System.out.println("Se eliminaron todas las palabras de palabras.txt.");
+                            System.out.println("¿Qué archivo quieres vaciar?");
+                            System.out.println("1. Español");
+                            System.out.println("2. Inglés");
+                            if (!sc.hasNextInt()) {
+                                sc.next();
+                                System.out.println("Selecciona una opción válida.");
+                                break;
+                            }
+                            ingEsp = sc.nextInt();
+
+                            if (ingEsp == 1) {
+                                new EliminarPalabras().eliminarTodas();
+                            } else if (ingEsp == 2) {
+                                new EliminarPalabras("PalabrasIngles.txt")
+                                        .eliminarTodas();
+                            } else {
+                                System.out.println("Selecciona 1 o 2.");
+                                break;
+                            }
+                            System.out.println("Se vació el archivo seleccionado.");
                         } catch (IOException e) {
                             System.out.println("No se pudieron eliminar las palabras: "
                                     + e.getMessage());
@@ -305,8 +298,29 @@ public class App{
                          case 5:
 
             try {
+                System.out.println("Selecciona Español o Inglés");
+                
+                System.out.println("1. Español");
+                System.out.println("2. Inglés");
+                if (!sc.hasNextInt()) {
+                    sc.next();
+                    System.out.println("Selecciona una opción válida.");
+                    break;
+                }
+                ingEsp = sc.nextInt();
+                sc.nextLine();
 
-        palabrasPropias archivoUsuario = new palabrasPropias();
+                if (ingEsp != 1 && ingEsp != 2) {
+                    System.out.println("Selecciona 1 o 2.");
+                    break;
+                }
+
+                palabrasPropias archivoUsuario;
+                if (ingEsp == 1) {
+                    archivoUsuario = new palabrasPropias();
+                } else {
+                    archivoUsuario = new palabrasPropias("PalabrasIngles.txt");
+                }
 
         String palabraSecreta = archivoUsuario.elegirPalabra();
         char[] progreso = palabraSecreta.toCharArray();
@@ -388,9 +402,9 @@ public class App{
         }
 //Si el progreso es igual a palabra secreta enconces ganaste, y si no, perdiste
         if (String.valueOf(progreso).equals(palabraSecreta)) {
-            System.out.println(VERDE + "¡Ganaste🎉!" + nombreUser + "🐴 La palabra era: " + palabraSecreta + RESET);
+            System.out.println(VERDE + "¡Ganaste🎉!" + nombreUser + "🐴" + RESET);
         } else {
-           System.out.println(AZUL +"La palabra secreta es 🔎 ✅"+ palabraSecreta+  RESET);
+           System.out.println(ROJO + "Se acabaron tus oportunidades." + RESET);
 
 
 
@@ -401,7 +415,7 @@ public class App{
            
 
 
-        } catch (IOException e) {
+        } catch (IOException | IllegalStateException e) {
             System.out.println("No se pudieron cargar las palabras: " + e.getMessage());
         }
 
@@ -415,8 +429,9 @@ public class App{
                     default:
                         System.out.println("Has seleccionado una opcion invalida potro, vuelve a intentar el juego nuevamente 🐴");
                         break;
-                }
 
+
+                }
 
 
                 break;

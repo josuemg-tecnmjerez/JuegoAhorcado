@@ -1,20 +1,22 @@
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
+import java.io.PrintWriter;
 
 public class EliminarPalabras {
 
-    private static final Path RUTA_ARCHIVO =
-            Paths.get("JuegoAhorcado", "src", "palabras.txt");
+    private final String rutaArchivo;
+
+    public EliminarPalabras() {
+        this("palabras.txt");
+    }
+
+    public EliminarPalabras(String nombreArchivo) {
+        this.rutaArchivo = "JuegoAhorcado/src/" + nombreArchivo;
+    }
 
     public void eliminarTodas() throws IOException {
-        Files.write(
-                RUTA_ARCHIVO,
-                new byte[0],
-                StandardOpenOption.CREATE,
-                StandardOpenOption.TRUNCATE_EXISTING
-        );
+        try (PrintWriter escritor = new PrintWriter(
+                new FileWriter(rutaArchivo))) {
+        }
     }
 }
