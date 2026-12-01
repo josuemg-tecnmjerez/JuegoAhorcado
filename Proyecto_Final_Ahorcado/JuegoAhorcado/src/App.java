@@ -35,15 +35,13 @@ public class App{
         System.out.println("Para comenzar dime tu nombre/To start, tell me your name.🤔");
         //Leemos y guardamos en nombre user
         nombreUser = sc.nextLine().toUpperCase(Locale.ROOT);//Upercase para convertir en mayusculas las letras
-        System.out.println("Selecciona ESpa;ol/ Ingles");
-        System.out.println("1. Español");
-        System.out.println("2. Ingles");
-        ingEsp = sc.nextInt();
-        sc.nextLine(); // Limpiar el buffer
+        //System.out.println("Selecciona ESpa;ol/ Ingles");
+        //System.out.println("1. Español");
+        //System.out.println("2. Ingles");
+        //ingEsp = sc.nextInt();
+        //sc.nextLine(); // Limpiar el buffer
 
-        switch(ingEsp){
 
-            case 1:
 
                 System.out.println("====================================================================================");
                 System.out.println(AZUL + "Hola 👋 " + nombreUser + "!!!");
@@ -181,7 +179,11 @@ public class App{
 
                 switch (seleccionManual) {
                     case 1:
-                        try {
+                        try {                            
+                            System.out.println("Leer palabras en Espa;ol");
+                            System.out.println("1.Espa;ol");
+                            System.out.println("2.Ingles");
+                            ingEsp = sc.nextInt();
                             
                             
                             if(ingEsp==1){
@@ -201,7 +203,16 @@ public class App{
 
                     case 2:
                         try {
+                            System.out.println("Agregar palabras en Espa;ol");
+                            System.out.println("1.Espa;ol");
+                            System.out.println("2.Ingles");
+                            ingEsp = sc.nextInt();
+                            sc.nextLine();//Limpiar buffer
+                            if(ingEsp==1){
                             palabrasPropias palabrasUsuario  = new palabrasPropias();
+                            
+
+
                             System.out.print("¿Cuántas palabras quieres agregar? ");
                             if (!sc.hasNextInt()) {
                                 sc.next();
@@ -230,6 +241,45 @@ public class App{
                                 palabrasUsuario.agregarPalabra(palabraUsuario);
                             }
                             System.out.println("Se guardaron las palabras. Volviendo al menú principal.");
+                        }else if (ingEsp==2){
+                            palabrasPropias PalabrasIngles  = new palabrasPropias();
+                            
+
+
+                            System.out.print("¿Cuántas palabras quieres agregar? ");
+                            if (!sc.hasNextInt()) {
+                                sc.next();
+                                sc.nextLine();
+                                System.out.println("Ingresa una cantidad válida.");
+                                break;
+                            }
+
+                            int cantidadPalabras = sc.nextInt();
+                            if (cantidadPalabras <= 0) {
+                                System.out.println("La cantidad debe ser mayor que cero.");
+                                break;
+                            }
+
+                            sc.nextLine();
+                            for (int i = 1; i <= cantidadPalabras; i++) {
+                                String palabraUsuario;
+                                do {
+                                    System.out.print("Escribe la palabra " + i + " de "
+                                            + cantidadPalabras + ": ");
+                                    palabraUsuario = sc.nextLine().trim();
+                                    if (palabraUsuario.isEmpty()) {
+                                        System.out.println("La palabra no puede quedar vacía.");
+                                    }
+                                } while (palabraUsuario.isEmpty());
+                                PalabrasIngles.agregarPalabra(palabraUsuario);
+                            }
+                            System.out.println("Se guardaron las palabras. Volviendo al menú principal.");
+
+                        } 
+
+
+
+
                         } catch (IOException | IllegalArgumentException e) {
                             System.out.println("No se pudieron guardar las palabras: "
                                     + e.getMessage());
@@ -255,6 +305,7 @@ public class App{
                          case 5:
 
             try {
+
         palabrasPropias archivoUsuario = new palabrasPropias();
 
         String palabraSecreta = archivoUsuario.elegirPalabra();
@@ -416,4 +467,3 @@ public class App{
 
         
     }
-}
