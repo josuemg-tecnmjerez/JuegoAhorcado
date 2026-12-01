@@ -61,13 +61,15 @@ public class App{
                     System.out.println(VERDE + "2. Jugar con mis propias palabras▶️" + RESET);
                     System.out.println(ROJO + "3. Salir😰" + RESET);
 
-                    Opcion = sc.nextInt();
-                    sc.nextLine(); // Consume el salto de línea
+                    
+                    
 
                     while(!opcionValida){
                         try{
+                            Opcion = Integer.parseInt(sc.nextLine());
+                             // Consume el salto de línea
                     
-                    if(Opcion == 1 || Opcion == 2 || Opcion == 3) {
+                        if(Opcion == 1 || Opcion == 2 || Opcion == 3) {
 
                         opcionValida = true;
                     
@@ -75,19 +77,19 @@ public class App{
             
                     
 
-                switch (Opcion) {
-                        case 1:
+                        switch (Opcion) {
+                         case 1:
                             try {
                 
 
-                        String palabraSecreta = archivo.elegirPalabra();
-                        char[] progreso = palabraSecreta.toCharArray();
-                        Arrays.fill(progreso, '_');
+                             String palabraSecreta = archivo.elegirPalabra();
+                            char[] progreso = palabraSecreta.toCharArray();
+                             Arrays.fill(progreso, '_');
 
-                        for (int i = 0; i < palabraSecreta.length(); i++) {
-                        char caracter = palabraSecreta.charAt(i);
-                        if (!Character.isLetter(caracter)) {
-                         progreso[i] = caracter;
+                             for (int i = 0; i < palabraSecreta.length(); i++) {
+                            char caracter = palabraSecreta.charAt(i);
+                            if (!Character.isLetter(caracter)) {
+                            progreso[i] = caracter;
             }
         }
 
