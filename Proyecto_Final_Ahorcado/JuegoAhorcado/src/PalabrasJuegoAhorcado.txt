@@ -1,0 +1,20 @@
+Algoritmo
+Bases de Datos
+Compilador
+Ciberseguridad
+ComunicaciOn de Redes
+Diagrama de Flujo
+Estructura de Datos
+Inteligencia Artificial
+Lenguaje de Programacion (Python, Java, etc.)
+Logica Computacional
+Manejo de Sistema Operativo
+Network
+Programacion Orientada a Objetos (POO)
+Redes Neuronales
+Software Development Life Cycle (SDLC)
+Sistemas Operativos
+Tecnologias Web (HTML, CSS, JavaScript)
+Visualización de Datos
+Almacenamiento de Datos
+Seguridad Informatica
