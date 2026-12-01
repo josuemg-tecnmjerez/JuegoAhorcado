@@ -21,7 +21,7 @@ public class App{
         Scanner sc = new Scanner(System.in);
         String nombreUser;
         int Opcion = 0;
-        int ingEsp = 0 ;
+        int ingEsp = 0;
 
         System.out.println(VERDE + "JUEGO DEL AHORCADO/HAGMAN GAME🕹️");
         System.out.println("=====================================================================================" + RESET);
@@ -32,39 +32,43 @@ public class App{
 
         System.out.println("Para comenzar dime tu nombre/To start, tell me your name.🤔");
         //Leemos y guardamos en nombre user
-
         nombreUser = sc.nextLine().toUpperCase(Locale.ROOT);//Upercase para convertir en mayusculas las letras
+        System.out.println("Selecciona ESpa;ol/ Ingles");
+        ingEsp = sc.nextInt();
+        sc.nextLine(); // Limpiar el buffer
 
+        switch(ingEsp){
 
+            case 1:
 
-        System.out.println("====================================================================================");
-        System.out.println(AZUL + "Hola 👋 " + nombreUser + "!!!");
-        System.out.println("Bienvenid@ Potro 🐴🙋‍♂️!!!" + "Al juego del ahorcado, para empezar solo selecciona una opcion" );
-        System.out.println("Potro "  + nombreUser  + "🐴!!! Recuerda que las palabras son relacionadas con Ing en Sistemas"  + RESET);
-        boolean mostrarMenu = true;
-        while (mostrarMenu) {
-            System.out.println("=====================================================================================");
-            System.out.println(VERDE + "1. Jugar de una▶️" + RESET);
-            System.out.println("=====================================================================================");
-            System.out.println(VERDE + "2. Jugar con mis propias palabras▶️" + RESET);
-            System.out.println(ROJO + "3. Salir😰" + RESET);
+                System.out.println("====================================================================================");
+                System.out.println(AZUL + "Hola 👋 " + nombreUser + "!!!");
+                System.out.println("Bienvenid@ Potro 🐴🙋‍♂️!!!" + "Al juego del ahorcado, para empezar solo selecciona una opcion" );
+                System.out.println("Potro "  + nombreUser  + "🐴!!! Recuerda que las palabras son relacionadas con Ing en Sistemas"  + RESET);
+                boolean mostrarMenu = true;
+                while (mostrarMenu) {
+                    System.out.println("=====================================================================================");
+                    System.out.println(VERDE + "1. Jugar de una▶️" + RESET);
+                    System.out.println("=====================================================================================");
+                    System.out.println(VERDE + "2. Jugar con mis propias palabras▶️" + RESET);
+                    System.out.println(ROJO + "3. Salir😰" + RESET);
 
-            Opcion = sc.nextInt();
+                    Opcion = sc.nextInt();
             
 
-            switch (Opcion) {
-            case 1:
-            try {
+                switch (Opcion) {
+                        case 1:
+                            try {
                 
 
-        String palabraSecreta = archivo.elegirPalabra();
-        char[] progreso = palabraSecreta.toCharArray();
-        Arrays.fill(progreso, '_');
+                        String palabraSecreta = archivo.elegirPalabra();
+                        char[] progreso = palabraSecreta.toCharArray();
+                        Arrays.fill(progreso, '_');
 
-        for (int i = 0; i < palabraSecreta.length(); i++) {
-            char caracter = palabraSecreta.charAt(i);
-            if (!Character.isLetter(caracter)) {
-                progreso[i] = caracter;
+                        for (int i = 0; i < palabraSecreta.length(); i++) {
+                        char caracter = palabraSecreta.charAt(i);
+                        if (!Character.isLetter(caracter)) {
+                         progreso[i] = caracter;
             }
         }
 
@@ -373,6 +377,25 @@ public class App{
                 break;
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+        }
+
+
+
+        
 
         
 
