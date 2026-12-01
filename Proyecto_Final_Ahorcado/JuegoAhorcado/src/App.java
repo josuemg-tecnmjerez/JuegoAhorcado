@@ -65,7 +65,8 @@ public class App{
         }
 
         EstructuraPila letrasIntentadas = new EstructuraPila();
-        int vidas = 10;
+        //int vidas = 10;
+        oportunidades vidas = new oportunidades();
                 
            
             char[] palabra = palabraSecreta.toCharArray();
@@ -82,10 +83,11 @@ public class App{
                 //Equals. Compara dos elementos, en este casoprogreso y palabra secreta
                 //! INvierte el resultado JUNTANDO TODOS ESTOS SIGNIFICA QUE LA PALABRA AUN NO ESTA COMPLETA
                 //Mientras el jugador tenga vidas y todavía no haya descubierto toda la palabra, seguir jugando."
-            while(vidas>0 && !String.valueOf(progreso).equals(palabraSecreta)){
+            while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
+                
                 
                 System.out.println("Palabra: " + String.valueOf(progreso));
-                System.out.println("Vidas restantes: " + vidas);
+                System.out.println("Vidas restantes: " + vidas.getvidas());
                 System.out.print("Alfabeto (* = ya usada): ");
                 letrasIntentadas.mostrarAlfabeto();
                 System.out.println("Ingresa una sola letra.");
@@ -102,11 +104,14 @@ public class App{
             continue;
             }
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
-            if (letrasIntentadas.contiene(letra)) {
-                System.out.println("Ya intentaste esa letra.");
+            if (!letrasIntentadas.registrarLetra(letra)) {
+               if (letrasIntentadas.contiene(letra)) {
+                   System.out.println("Ya intentaste esa letra.");
+               } else {
+                   System.out.println("Esa letra no está en las letras disponibles.");
+               }
                 continue;
             }
-            letrasIntentadas.apilar(letra);
 
 
             //Si la letra encontrada es incorrecta que mande un false a
@@ -122,7 +127,7 @@ public class App{
             if (encontrada) {
                 System.out.println(AZUL + "✅ La letra '" + letra + "' sí está en la palabra." + RESET);
             } else {
-                vidas--;//Nos resta vidas
+                vidas.perderVida();//Nos resta vidas
                 
                 System.out.println(ROJO + "El caracter es incorrecto vuelve a intentarlo❌" + RESET);
 
@@ -243,7 +248,7 @@ public class App{
         }
 
         EstructuraPila letrasIntentadas = new EstructuraPila();
-        int vidas = 10;
+        oportunidades vidas = new oportunidades();
                 
            
             char[] palabra = palabraSecreta.toCharArray();
@@ -260,10 +265,10 @@ public class App{
                 //Equals. Compara dos elementos, en este casoprogreso y palabra secreta
                 //! INvierte el resultado JUNTANDO TODOS ESTOS SIGNIFICA QUE LA PALABRA AUN NO ESTA COMPLETA
                 //Mientras el jugador tenga vidas y todavía no haya descubierto toda la palabra, seguir jugando."
-            while(vidas>0 && !String.valueOf(progreso).equals(palabraSecreta)){
+            while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
                 
                 System.out.println("Palabra: " + String.valueOf(progreso));
-                System.out.println("Vidas restantes: " + vidas);
+                System.out.println("Vidas restantes: " + vidas.getvidas());
                 System.out.print("Alfabeto (* = ya usada): ");
                 letrasIntentadas.mostrarAlfabeto();
                 System.out.println("Ingresa una sola letra.");
@@ -280,11 +285,14 @@ public class App{
             continue;
             }
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
-            if (letrasIntentadas.contiene(letra)) {
-                System.out.println("Ya intentaste esa letra.");
+            if (!letrasIntentadas.registrarLetra(letra)) {
+                if (letrasIntentadas.contiene(letra)) {
+                    System.out.println("Ya intentaste esa letra.");
+                } else {
+                    System.out.println("Esa letra no está en las letras disponibles.");
+                }
                 continue;
             }
-            letrasIntentadas.apilar(letra);
 
 
             //Si la letra encontrada es incorrecta que mande un false a
@@ -300,7 +308,7 @@ public class App{
             if (encontrada) {
                 System.out.println(AZUL + "✅ La letra '" + letra + "' sí está en la palabra." + RESET);
             } else {
-                vidas--;//Nos resta vidas
+                vidas.perderVida();//Nos resta vidas
                 
                 System.out.println("\u001B[31mEl caracter es incorrecto vuelve a intentarlo\u001B[0m❌");
 

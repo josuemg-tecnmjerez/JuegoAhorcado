@@ -1,21 +1,19 @@
 public class oportunidades {
-    private int vidas = 0;
-    private int muertes = vidas--;
+    private int vidas = 10;
+    private int muertes = 0;
 
-    public int getvidas(){
+    public int getvidas() {
         return vidas;
     }
 
-    public int setvidas(){
-        return vidas;
-
-    }
-
-    public int setmuertes(){
+    public int getmuertes() {
         return muertes;
     }
-        public int getmuertes(){
-        return muertes;
-    }   
-    
+
+    public void perderVida() {
+        if (vidas > 0) {
+            vidas--;
+            muertes++;
+        }
+    }
 }

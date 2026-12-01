@@ -1,25 +1,21 @@
 
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
-import java.util.Locale;
-import java.util.concurrent.ThreadLocalRandom;
+import java.io.PrintWriter;
+import java.util.Random;
 
 public class palabrasPropias {
 
     private static final String NOMBRE_ARCHIVO = "palabras.txt";
-    private final Path rutaArchivo;
+    private final String rutaArchivo;
 
     public palabrasPropias() throws IOException {
-        this.rutaArchivo = Paths.get("JuegoAhorcado", "src", NOMBRE_ARCHIVO);
-        File archivo = rutaArchivo.toFile();
+        this.rutaArchivo = "JuegoAhorcado/src/" + NOMBRE_ARCHIVO;
+        File archivo = new File(rutaArchivo);
 
         if (!archivo.exists()) {
             archivo.createNewFile();
@@ -32,13 +28,125 @@ public class palabrasPropias {
             throw new IllegalArgumentException("La palabra no puede estar vacía.");
         }
 
-        try (BufferedWriter escritor = Files.newBufferedWriter(
-                rutaArchivo,
-                StandardCharsets.UTF_8,
-                StandardOpenOption.CREATE,
-                StandardOpenOption.APPEND)) {
-            escritor.write(palabraLimpia);
-            escritor.newLine();
+        String[] palabrasAnteriores = cargarPalabrasParaOrdenar();
+        String[] palabras = new String[palabrasAnteriores.length + 1];
+
+        for (int i = 0; i < palabrasAnteriores.length; i++) {
+            palabras[i] = palabrasAnteriores[i];
+        }
+
+        palabras[palabras.length - 1] = palabraLimpia;
+
+        ordenarMezclaNatural(palabras);
+        guardarPalabras(palabras);
+    }
+
+    private void ordenarMezclaNatural(String[] palabras) {
+        int cantidad = palabras.length;
+
+        if (cantidad < 2) {
+            return;
+        }
+
+        String[] auxiliar = new String[cantidad];
+        boolean hayVariasCorridas = true;
+
+        while (hayVariasCorridas) {
+            int inicio = 0;
+            int cantidadCorridas = 0;
+
+            while (inicio < cantidad) {
+                int finPrimera = inicio;
+
+                while (finPrimera + 1 < cantidad
+                        && palabras[finPrimera].compareToIgnoreCase(
+                                palabras[finPrimera + 1]) <= 0) {
+                    finPrimera++;
+                }
+
+                int inicioSegunda = finPrimera + 1;
+
+                if (inicioSegunda == cantidad) {
+                    for (int i = inicio; i < cantidad; i++) {
+                        auxiliar[i] = palabras[i];
+                    }
+                    cantidadCorridas++;
+                    inicio = cantidad;
+                } else {
+                    int finSegunda = inicioSegunda;
+
+                    while (finSegunda + 1 < cantidad
+                            && palabras[finSegunda].compareToIgnoreCase(
+                                    palabras[finSegunda + 1]) <= 0) {
+                        finSegunda++;
+                    }
+
+                    mezclarCorridas(
+                            palabras,
+                            auxiliar,
+                            inicio,
+                            finPrimera,
+                            finSegunda
+                    );
+
+                    cantidadCorridas++;
+                    inicio = finSegunda + 1;
+                }
+            }
+
+            for (int i = 0; i < cantidad; i++) {
+                palabras[i] = auxiliar[i];
+            }
+
+            if (cantidadCorridas == 1) {
+                hayVariasCorridas = false;
+            }
+        }
+    }
+
+    private void mezclarCorridas(
+            String[] palabras,
+            String[] auxiliar,
+            int inicio,
+            int finPrimera,
+            int finSegunda) {
+
+        int posicionPrimera = inicio;
+        int posicionSegunda = finPrimera + 1;
+        int posicionAuxiliar = inicio;
+
+        while (posicionPrimera <= finPrimera
+                && posicionSegunda <= finSegunda) {
+            if (palabras[posicionPrimera].compareToIgnoreCase(
+                    palabras[posicionSegunda]) <= 0) {
+                auxiliar[posicionAuxiliar] = palabras[posicionPrimera];
+                posicionPrimera++;
+            } else {
+                auxiliar[posicionAuxiliar] = palabras[posicionSegunda];
+                posicionSegunda++;
+            }
+            posicionAuxiliar++;
+        }
+
+        while (posicionPrimera <= finPrimera) {
+            auxiliar[posicionAuxiliar] = palabras[posicionPrimera];
+            posicionPrimera++;
+            posicionAuxiliar++;
+        }
+
+        while (posicionSegunda <= finSegunda) {
+            auxiliar[posicionAuxiliar] = palabras[posicionSegunda];
+            posicionSegunda++;
+            posicionAuxiliar++;
+        }
+    }
+
+    private void guardarPalabras(String[] palabras) throws IOException {
+        try (PrintWriter escritor = new PrintWriter(
+                new FileWriter(rutaArchivo))) {
+            for (int i = 0; i < palabras.length; i++) {
+                escritor.println(palabras[i]);
+            }
         }
     }
 
@@ -65,8 +173,8 @@ public class palabrasPropias {
             );
         }
 
-        int posicionAleatoria =
-                ThreadLocalRandom.current().nextInt(palabras.length);
+        Random aleatorio = new Random();
+        int posicionAleatoria = aleatorio.nextInt(palabras.length);
 
         return palabras[posicionAleatoria];
     }
@@ -76,9 +184,8 @@ public class palabrasPropias {
         int cantidad = contarPalabras();
         String[] palabras = new String[cantidad];
 
-        try (BufferedReader lector = Files.newBufferedReader(
-                rutaArchivo,
-                StandardCharsets.UTF_8)) {
+        try (BufferedReader lector = new BufferedReader(
+                new FileReader(rutaArchivo))) {
 
             String linea;
             int posicion = 0;
@@ -88,8 +195,30 @@ public class palabrasPropias {
 
                 if (!palabra.isEmpty()) {
                     palabras[posicion] =
-                            palabra.toUpperCase(Locale.ROOT);
+                            palabra.toUpperCase();
 
+                    posicion++;
+                }
+            }
+        }
+
+        return palabras;
+    }
+
+    private String[] cargarPalabrasParaOrdenar() throws IOException {
+        int cantidad = contarPalabras();
+        String[] palabras = new String[cantidad];
+
+        try (BufferedReader lector = new BufferedReader(
+                new FileReader(rutaArchivo))) {
+            String linea;
+            int posicion = 0;
+
+            while ((linea = lector.readLine()) != null) {
+                String palabra = linea.trim();
+
+                if (!palabra.isEmpty()) {
+                    palabras[posicion] = palabra;
                     posicion++;
                 }
             }
@@ -102,9 +231,8 @@ public class palabrasPropias {
 
         int cantidad = 0;
 
-        try (BufferedReader lector = Files.newBufferedReader(
-                rutaArchivo,
-                StandardCharsets.UTF_8)) {
+        try (BufferedReader lector = new BufferedReader(
+                new FileReader(rutaArchivo))) {
 
             String linea;
 
@@ -119,6 +247,6 @@ public class palabrasPropias {
     }
 
     public String getNombreArchivo() {
-        return rutaArchivo.toString();
+        return rutaArchivo;
     }
 }

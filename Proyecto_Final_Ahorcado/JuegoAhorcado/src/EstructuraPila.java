@@ -1,6 +1,10 @@
 public class EstructuraPila {
 
     private NodoPila cima;
+    private char[] letrasDisponibles = {
+        'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+        'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+    };
 
     public EstructuraPila() {
         cima = null;
@@ -10,6 +14,32 @@ public class EstructuraPila {
         NodoPila nuevo = new NodoPila(letra);
         nuevo.setSiguiente(cima);
         cima = nuevo;
+    }
+
+    public boolean registrarLetra(char letra) {
+        int posicion = buscarLetraDisponible(letra);
+
+        if (posicion == -1) {
+            return false;
+        }
+
+        letrasDisponibles[posicion] = '\0';
+        apilar(letra);
+        return true;
+    }
+
+    private int buscarLetraDisponible(char letra) {
+        int posicion = 0;
+
+        while (posicion < letrasDisponibles.length) {
+            if (letrasDisponibles[posicion] == letra) {
+                return posicion;
+            }
+
+            posicion++;
+        }
+
+        return -1;
     }
 
     public boolean contiene(char letra) {
