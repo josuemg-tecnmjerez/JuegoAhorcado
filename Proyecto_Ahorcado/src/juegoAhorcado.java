@@ -58,8 +58,12 @@ public class juegoAhorcado {
                      System.out.println(VERDE + "2. Jugar con mis propias palabras▶️" + RESET);
                      System.out.println(ROJO + "3. Salir😰" + RESET);
 
+                     juego = sc.nextInt();
+
                      switch (juego) {
                         case 1://Jugar de una con valores que tenemos guardados
+                        
+
 
 
                             
@@ -84,10 +88,15 @@ public class juegoAhorcado {
 
                 
                 break;
+
+                case 2://ingles
+                    break;
         
             default:
                 break;
         }
+
+        
     }catch (Exception e) {
         // TODO: handle exception
     }
