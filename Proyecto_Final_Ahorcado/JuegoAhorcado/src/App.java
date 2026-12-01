@@ -238,7 +238,7 @@ public class App{
 
         String palabraSecreta = archivoUsuario.elegirPalabra();
         char[] progreso = palabraSecreta.toCharArray();
-        Arrays.fill(progreso, '_');
+        Arrays.fill(progreso, '_');//fill agrega _ segun la longitud del array
 
         for (int i = 0; i < palabraSecreta.length(); i++) {
             char caracter = palabraSecreta.charAt(i);
