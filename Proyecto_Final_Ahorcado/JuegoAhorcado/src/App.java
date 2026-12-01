@@ -14,24 +14,28 @@ public class App{
     public static final String ROJO = "\u001B[31m";
     public static final String RESET = "\u001B[0m";
 
+
     public static void main(String[] args) {
         ArchivoPalabras archivo = new ArchivoPalabras("JuegoAhorcado/src/PalabrasJuegoAhorcado.txt");
         
         Scanner sc = new Scanner(System.in);
         String nombreUser;
         int Opcion = 0;
+        int ingEsp = 0 ;
 
-        System.out.println(VERDE + "JUEGO DEL AHORCADO🕹️");
+        System.out.println(VERDE + "JUEGO DEL AHORCADO/HAGMAN GAME🕹️");
         System.out.println("=====================================================================================" + RESET);
         
 
 
 
 
-        System.out.println("Para comenzar dime tu nombre🤔");
+        System.out.println("Para comenzar dime tu nombre/To start, tell me your name.🤔");
         //Leemos y guardamos en nombre user
 
         nombreUser = sc.nextLine().toUpperCase(Locale.ROOT);//Upercase para convertir en mayusculas las letras
+
+
 
         System.out.println("====================================================================================");
         System.out.println(AZUL + "Hola 👋 " + nombreUser + "!!!");
@@ -365,6 +369,7 @@ public class App{
         
             default:
                 System.out.println("Opcion invalida bro!!!😮‍💨");
+                
                 break;
             }
         }
