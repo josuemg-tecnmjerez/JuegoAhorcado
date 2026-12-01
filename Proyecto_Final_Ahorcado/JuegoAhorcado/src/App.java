@@ -62,6 +62,10 @@ public class App{
                     System.out.println(ROJO + "3. Salir😰" + RESET);
 
                     Opcion = sc.nextInt();
+                    sc.nextLine(); // Consume el salto de línea
+
+                    while(!opcionValida){
+                        try{
                     
                     if(Opcion == 1 || Opcion == 2 || Opcion == 3) {
 
@@ -470,9 +474,13 @@ public class App{
             }
         }  else {
                         System.out.println("Opcion no valida potro ingresa uno de los numeros permitidos 😰");
-                    }
+                    }}catch(NumberFormatException e) {
+                    System.out.println("Error no puedes ingresas letras");
     
-    }
+                    }
+                }
+                }
+            }}
 
 
 
@@ -487,15 +495,15 @@ public class App{
 
 
                 
-        }
-
-
-
-        
-
         
 
 
 
         
-    }
+
+        
+
+
+
+        
+    
