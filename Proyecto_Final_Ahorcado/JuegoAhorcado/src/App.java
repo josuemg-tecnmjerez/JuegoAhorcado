@@ -245,7 +245,7 @@ public class App{
             if (!Character.isLetter(caracter)) {
                 progreso[i] = caracter;
             }
-        }
+        } //nos ayuda a que el usuario no tenga que adivinar caraacteres especiales
 
         EstructuraPila letrasIntentadas = new EstructuraPila();
         oportunidades vidas = new oportunidades();
