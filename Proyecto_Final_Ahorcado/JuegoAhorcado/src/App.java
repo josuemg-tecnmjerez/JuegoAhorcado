@@ -21,6 +21,9 @@ public class App{
         Scanner sc = new Scanner(System.in);
         String nombreUser;
         int Opcion = 0;
+        boolean opcionValida = false;
+
+
         int ingEsp = 0;
 
 
@@ -49,6 +52,9 @@ public class App{
                 System.out.println("Potro "  + nombreUser  + "🐴!!! Recuerda que las palabras son relacionadas con Ing en Sistemas"  + RESET);
                 boolean mostrarMenu = true;
                 while (mostrarMenu) {
+                    
+
+
                     System.out.println("=====================================================================================");
                     System.out.println(VERDE + "1. Jugar de una▶️" + RESET);
                     System.out.println("=====================================================================================");
@@ -56,7 +62,14 @@ public class App{
                     System.out.println(ROJO + "3. Salir😰" + RESET);
 
                     Opcion = sc.nextInt();
+                    
+                    if(Opcion == 1 || Opcion == 2 || Opcion == 3) {
+
+                        opcionValida = true;
+                    
+                    
             
+                    
 
                 switch (Opcion) {
                         case 1:
@@ -455,7 +468,11 @@ public class App{
                 
                 break;
             }
-        }
+        }  else {
+                        System.out.println("Opcion no valida potro ingresa uno de los numeros permitidos 😰");
+                    }
+    
+    }
 
 
 
