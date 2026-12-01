@@ -23,6 +23,8 @@ public class App{
         int Opcion = 0;
         int ingEsp = 0;
 
+
+
         System.out.println(VERDE + "JUEGO DEL AHORCADO/HAGMAN GAME🕹️");
         System.out.println("=====================================================================================" + RESET);
         
@@ -34,6 +36,8 @@ public class App{
         //Leemos y guardamos en nombre user
         nombreUser = sc.nextLine().toUpperCase(Locale.ROOT);//Upercase para convertir en mayusculas las letras
         System.out.println("Selecciona ESpa;ol/ Ingles");
+        System.out.println("1. Español");
+        System.out.println("2. Ingles");
         ingEsp = sc.nextInt();
         sc.nextLine(); // Limpiar el buffer
 
@@ -178,8 +182,17 @@ public class App{
                 switch (seleccionManual) {
                     case 1:
                         try {
-                            palabrasPropias palabrasUsuario = new palabrasPropias();
-                            palabrasUsuario.leerArchivo();
+                            
+                            
+                            if(ingEsp==1){
+                                palabrasPropias palabrasUsuario = new palabrasPropias();
+                            palabrasUsuario.leerArchivo();}
+                            else if (ingEsp==2){
+                                palabrasPropias PalabrasIngles = new palabrasPropias();
+
+                                PalabrasIngles.leerArchivo();
+
+                            }
                         } catch (IOException e) {
                             System.out.println("No se pudo crear o leer palabras.txt: "
                                     + e.getMessage());
@@ -188,7 +201,7 @@ public class App{
 
                     case 2:
                         try {
-                            palabrasPropias palabrasUsuario = new palabrasPropias();
+                            palabrasPropias palabrasUsuario  = new palabrasPropias();
                             System.out.print("¿Cuántas palabras quieres agregar? ");
                             if (!sc.hasNextInt()) {
                                 sc.next();
