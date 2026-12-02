@@ -10,8 +10,8 @@ public class App{
     public static final String AZUL = "\u001B[34m";
     public static final String VERDE = "\u001B[32m";
     
-    
-    public static final String ROJO = "\u001B[31m";
+    public static final String AMARILLO  = "\u001B[33m" ; 
+    public static final String ROJO = "\u001B[31m"; 
     public static final String RESET = "\u001B[0m";
 
 
@@ -28,14 +28,14 @@ public class App{
 
 
 
-        System.out.println(VERDE + "JUEGO DEL AHORCADO/HAGMAN GAME🕹️");
+        System.out.println(AMARILLO  + "JUEGO DEL AHORCADO/HAGMAN GAME🕹️");
         System.out.println("=====================================================================================" + RESET);
         
 
 
 
 
-        System.out.println("Para comenzar dime tu nombre/To start, tell me your name.🤔");
+        System.out.println(AMARILLO + "Para comenzar dime tu nombre/To start, tell me your name.🤔" + RESET);
         //Leemos y guardamos en nombre user
         nombreUser = sc.nextLine().toUpperCase(Locale.ROOT);//Upercase para convertir en mayusculas las letras
         //System.out.println("Selecciona ESpa;ol/ Ingles");
@@ -45,10 +45,9 @@ public class App{
         //sc.nextLine(); // Limpiar el buffer
 
 
-
-                System.out.println("====================================================================================");
-                System.out.println(AZUL + "Hola 👋 " + nombreUser + "!!!");
-                System.out.println("Bienvenid@ Potro 🐴🙋‍♂️!!!" + "Al juego del ahorcado, para empezar solo selecciona una opcion" );
+                System.out.println("===================================================================================="+ RESET);
+                System.out.println(AMARILLO + "Hola 👋 " + nombreUser + "!!!");
+                System.out.println(AMARILLO + "Bienvenid@ Potro 🐴🙋‍♂️!!!" + "Al juego del ahorcado, para empezar solo selecciona una opcion" );
                 System.out.println("Potro "  + nombreUser  + "🐴!!! Recuerda que las palabras son relacionadas con Ing en Sistemas"  + RESET);
                 boolean mostrarMenu = true;
                 while (mostrarMenu) {
@@ -56,9 +55,9 @@ public class App{
 
 
                     System.out.println("=====================================================================================");
-                    System.out.println(VERDE + "1. Jugar de una▶️" + RESET);
+                    System.out.println(AMARILLO + "1. Jugar de una▶️" + RESET);
                     System.out.println("=====================================================================================");
-                    System.out.println(VERDE + "2. Jugar con mis propias palabras▶️" + RESET);
+                    System.out.println(AMARILLO + "2. Jugar con mis propias palabras▶️" + RESET);
                     System.out.println(ROJO + "3. Salir😰" + RESET);
 
                     
@@ -66,7 +65,7 @@ public class App{
 
                     while(!opcionValida){
                         try{
-                            Opcion = Integer.parseInt(sc.nextLine());
+                            Opcion = Integer.parseInt(sc.nextLine());//Por que Opcion = scNextLine(); Agarra directamente un numero
                              // Consume el salto de línea
                     
                         if(Opcion == 1 || Opcion == 2 || Opcion == 3) {
@@ -101,7 +100,7 @@ public class App{
             char[] palabra = palabraSecreta.toCharArray();
             // Usa palabraSecreta en la lógica del ahorcado; no la muestres al jugador.
             System.out.println("---------------------------------------------------------");
-            System.out.println("La palabra tiene " + palabra.length + " letras/caracteres");
+            System.out.println(VERDE + "La palabra tiene " + palabra.length + " letras/caracteres" + RESET);
 
             
             
@@ -115,11 +114,11 @@ public class App{
             while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
                 
                 
-                System.out.println("Palabra: " + String.valueOf(progreso));
+                System.out.println(VERDE + "Palabra: " + String.valueOf(progreso));
                 System.out.println("Vidas restantes: " + vidas.getvidas());
-                System.out.print("Alfabeto (* = ya usada): ");
+                System.out.print("Alfabeto (* = ya usada): "  + RESET);
                 letrasIntentadas.mostrarAlfabeto();
-                System.out.println("Ingresa una sola letra.");
+                System.out.println(VERDE +"Ingresa una sola letra." + RESET);
                 
 
                 //To upper case, convierte las letras a mayus
@@ -135,9 +134,9 @@ public class App{
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
             if (!letrasIntentadas.registrarLetra(letra)) {
                if (letrasIntentadas.contiene(letra)) {
-                   System.out.println("Ya intentaste esa letra.");
+                   System.out.println(VERDE +"Ya intentaste esa letra." + RESET);
                } else {
-                   System.out.println("Esa letra no está en las letras disponibles.");
+                   System.out.println(ROJO +"Esa letra no está en las letras disponibles." + RESET);
                }
                 continue;
             }
@@ -199,12 +198,12 @@ public class App{
                 switch (seleccionManual) {
                     case 1:
                         try {
-                            System.out.println("Leer palabras de:");
+                            System.out.println(VERDE + "Leer palabras de:");
                             System.out.println("1. Español");
-                            System.out.println("2. Inglés");
+                            System.out.println("2. Inglés" + RESET);
                             if (!sc.hasNextInt()) {
                                 sc.next();
-                                System.out.println("Selecciona una opción válida.");
+                                System.out.println(ROJO +"Selecciona una opción válida." + RESET);
                                 break;
                             }
                             ingEsp = sc.nextInt();
@@ -213,22 +212,22 @@ public class App{
                             } else if (ingEsp == 2) {
                                 new palabrasPropias("PalabrasIngles.txt").leerArchivo();
                             } else {
-                                System.out.println("Selecciona 1 o 2.");
+                                System.out.println(VERDE + "Selecciona 1 o 2." + RESET);
                             }
                         } catch (IOException e) {
-                            System.out.println("No se pudo crear o leer el archivo: "
-                                    + e.getMessage());
+                            System.out.println(ROJO +"No se pudo crear o leer el archivo: "
+                                    + e.getMessage()+ RESET);
                         }
                         break;
 
                     case 2:
                         try {
-                            System.out.println("Agregar palabras en:");
+                            System.out.println(VERDE +"Agregar palabras en:");
                             System.out.println("1. Español");
-                            System.out.println("2. Inglés");
+                            System.out.println("2. Inglés" + RESET);
                             if (!sc.hasNextInt()) {
                                 sc.next();
-                                System.out.println("Selecciona una opción válida.");
+                                System.out.println(ROJO +"Selecciona una opción válida." + RESET);
                                 break;
                             }
                             ingEsp = sc.nextInt();
@@ -281,12 +280,12 @@ public class App{
                         break;
                     case 3:
                         try {
-                            System.out.println("¿Qué archivo quieres vaciar?");
+                            System.out.println(AZUL + "¿Qué archivo quieres vaciar?");
                             System.out.println("1. Español");
-                            System.out.println("2. Inglés");
+                            System.out.println("2. Inglés" + RESET);
                             if (!sc.hasNextInt()) {
                                 sc.next();
-                                System.out.println("Selecciona una opción válida.");
+                                System.out.println( ROJO +"Selecciona una opción válida." + RESET);
                                 break;
                             }
                             ingEsp = sc.nextInt();
@@ -297,19 +296,19 @@ public class App{
                                 new EliminarPalabras("PalabrasIngles.txt")
                                         .eliminarTodas();
                             } else {
-                                System.out.println("Selecciona 1 o 2.");
+                                System.out.println(VERDE +"Selecciona 1 o 2."+ RESET);
                                 break;
                             }
-                            System.out.println("Se vació el archivo seleccionado.");
+                            System.out.println(VERDE +"Se vació el archivo seleccionado." + RESET);
                         } catch (IOException e) {
-                            System.out.println("No se pudieron eliminar las palabras: "
-                                    + e.getMessage());
+                            System.out.println(ROJO +"No se pudieron eliminar las palabras: "
+                                    + e.getMessage() + RESET);
                         }
                         break;
                     
                 
                     case 4:
-                        System.out.println("Volviendo al menú joprincipal.");
+                        System.out.println(AMARILLO + "Volviendo al menú joprincipal." + RESET);
                         break;
 
                         /////
@@ -317,20 +316,20 @@ public class App{
                          case 5:
 
             try {
-                System.out.println("Selecciona Español o Inglés");
+                System.out.println(VERDE +"Selecciona Español o Inglés");
                 
                 System.out.println("1. Español");
-                System.out.println("2. Inglés");
+                System.out.println("2. Inglés" + RESET);
                 if (!sc.hasNextInt()) {
                     sc.next();
-                    System.out.println("Selecciona una opción válida.");
+                    System.out.println(AZUL +"Selecciona una opción válida." + RESET);
                     break;
                 }
                 ingEsp = sc.nextInt();
                 sc.nextLine();
 
                 if (ingEsp != 1 && ingEsp != 2) {
-                    System.out.println("Selecciona 1 o 2.");
+                    System.out.println(VERDE +"Selecciona 1 o 2." + RESET);
                     break;
                 }
 
@@ -358,8 +357,8 @@ public class App{
            
             char[] palabra = palabraSecreta.toCharArray();
             // Usa palabraSecreta en la lógica del ahorcado; no la muestres al jugador.
-            System.out.println("---------------------------------------------------------");
-            System.out.println("La palabra tiene " + palabra.length + " letras/caracteres");
+            System.out.println(AZUL +"---------------------------------------------------------");
+            System.out.println("La palabra tiene " + palabra.length + " letras/caracteres" + RESET);
 
             
             
@@ -372,11 +371,11 @@ public class App{
                 //Mientras el jugador tenga vidas y todavía no haya descubierto toda la palabra, seguir jugando."
             while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
                 
-                System.out.println("Palabra: " + String.valueOf(progreso));
-                System.out.println("Vidas restantes: " + vidas.getvidas());
-                System.out.print("Alfabeto (* = ya usada): ");
+                System.out.println(AZUL +"Palabra: " + String.valueOf(progreso) + RESET);
+                System.out.println(ROJO +"Vidas restantes: " + vidas.getvidas() + RESET);
+                System.out.print(AZUL +"Alfabeto  ya usado '*'': "+ RESET);
                 letrasIntentadas.mostrarAlfabeto();
-                System.out.println("Ingresa una sola letra.");
+                System.out.println(AZUL + "Ingresa una sola letra."+RESET);
                 
 
                 //To upper case, convierte las letras a mayus
@@ -392,9 +391,9 @@ public class App{
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
             if (!letrasIntentadas.registrarLetra(letra)) {
                 if (letrasIntentadas.contiene(letra)) {
-                    System.out.println("Ya intentaste esa letra.");
+                    System.out.println(AZUL +"Ya intentaste esa letra." + RESET);
                 } else {
-                    System.out.println("Esa letra no está en las letras disponibles.");
+                    System.out.println(ROJO +"Esa letra no está en las letras disponibles." + RESET);
                 }
                 continue;
             }
@@ -435,7 +434,7 @@ public class App{
 
 
         } catch (IOException | IllegalStateException e) {
-            System.out.println("No se pudieron cargar las palabras: " + e.getMessage());
+            System.out.println(ROJO +"No se pudieron cargar las palabras: " +RESET + e.getMessage());
         }
 
                 
@@ -446,7 +445,7 @@ public class App{
 
 
                     default:
-                        System.out.println("Has seleccionado una opcion invalida potro, vuelve a intentar el juego nuevamente 🐴");
+                        System.out.println(ROJO +"Has seleccionado una opcion invalida potro, vuelve a intentar el juego nuevamente 🐴" + RESET);
                         break;
 
 
@@ -470,14 +469,14 @@ public class App{
             
         
             default:
-                System.out.println("Opcion invalida bro!!!😮‍💨");
+                System.out.println(ROJO + "Opcion invalida bro!!!😮‍💨" + RESET);
                 
                 break;
             }
         }  else {
-                        System.out.println("Opcion no valida potro ingresa uno de los numeros permitidos 😰");
+                        System.out.println(ROJO +"Opcion no valida potro ingresa uno de los numeros permitidos 😰" + RESET);
                     }}catch(NumberFormatException e) {
-                    System.out.println("Error no puedes ingresas letras");
+                    System.out.println(ROJO + "Error no puedes ingresas letras" + RESET);
     
                     }
                 }

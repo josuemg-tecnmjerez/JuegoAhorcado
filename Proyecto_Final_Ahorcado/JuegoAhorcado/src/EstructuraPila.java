@@ -1,4 +1,6 @@
 public class EstructuraPila {
+    public static final String ROJO = "\u001B[31m"; 
+    public static final String RESET = "\u001B[0m";
 
     private NodoPila cima;
     private char[] letrasDisponibles = {
@@ -75,14 +77,14 @@ public class EstructuraPila {
         for (char letra = 'A'; letra <= 'Z'; letra++) {
             System.out.print(letra);
             if (contiene(letra)) {
-                System.out.print("*");
+                System.out.print(ROJO+ "*" + RESET);
             }
             System.out.print(" ");
 
             if (letra == 'N') {
                 System.out.print("Ñ");
                 if (contiene('Ñ')) {
-                    System.out.print("*");
+                    System.out.print(ROJO + "*" + RESET);
                 }
                 System.out.print(" ");
             }
