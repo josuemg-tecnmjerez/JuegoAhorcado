@@ -119,7 +119,7 @@ public class App{
                 
                 System.out.println(VERDE + "Palabra: " + String.valueOf(progreso));
                 System.out.println("Vidas restantes: " + vidas.getvidas());
-                System.out.print("Alfabeto (* = ya usada): "  + RESET);
+                System.out.println("Alfabeto (* = ya usada): "  + RESET);
                 letrasIntentadas.mostrarAlfabeto();
                 System.out.println(VERDE +"Ingresa una sola letra." + RESET);
                 
@@ -227,7 +227,7 @@ public class App{
                                 System.out.println(VERDE + "Selecciona 1 o 2." + RESET);
                             }
                         } catch (IOException e) {
-                            System.out.println(ROJO +"No se pudo crear o leer el archivo: "
+                            System.out.println(ROJO +"No se pudo crear o leer el archivo:🥺 "
                                     + e.getMessage()+ RESET);
                         }
                         break;
@@ -369,6 +369,7 @@ public class App{
         } //nos ayuda a que el usuario no tenga que adivinar caraacteres especiales
 
         EstructuraPila letrasIntentadas = new EstructuraPila();
+        
         oportunidades vidas = new oportunidades();
                 
            
@@ -385,20 +386,26 @@ public class App{
                 //String.VALUEOF ---Como char palabra java no puede compararlo directamente con string y lo convierte a texto
                 //Equals. Compara dos elementos, en este casoprogreso y palabra secreta
                 //! INvierte el resultado JUNTANDO TODOS ESTOS SIGNIFICA QUE LA PALABRA AUN NO ESTA COMPLETA
+                
                 //Mientras el jugador tenga vidas y todavía no haya descubierto toda la palabra, seguir jugando."
-            while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
+                String us="";
+                while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
                 
                 System.out.println(AZUL +"Palabra: " + String.valueOf(progreso) + RESET);
                 System.out.println(ROJO +"Vidas restantes: " + vidas.getvidas() + RESET);
-                System.out.print(AZUL +"Alfabeto  ya usado '*'': "+ RESET);
+                System.out.println(AZUL +"Alfabeto  ya usado '*'': "+ RESET);
+                System.out.println("Letras ingresadas: "+us);
+                System.out.println("Letras disponibles");
                 letrasIntentadas.mostrarAlfabeto();
+                
+
                 System.out.println(AZUL + "Ingresa una sola letra."+RESET);
                 
 
                 //To upper case, convierte las letras a mayus
                 //Locale.Root Sirve para tener un comportamiento consistente con las letras del sistema
                 String entrada = sc.next().toUpperCase(Locale.ROOT);
-
+                us+=entrada;
                 //Character.isLetter(...) Para que solo reciba datos del alfabeto
                 //entrada.length() != 1 DEVUELVE CUANTOS CARACTERES TIENE LA CADENA
             if (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {

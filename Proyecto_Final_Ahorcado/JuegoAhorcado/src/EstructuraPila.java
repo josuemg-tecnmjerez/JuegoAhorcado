@@ -5,8 +5,9 @@ public class EstructuraPila {
     private NodoPila cima;
     private char[] letrasDisponibles = {
         'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
-        'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+        'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
     };
+    public char[] letrasusadas = new char[40];
 
     public EstructuraPila() {
         cima = null;
@@ -16,10 +17,13 @@ public class EstructuraPila {
         NodoPila nuevo = new NodoPila(letra);
         nuevo.setSiguiente(cima);
         cima = nuevo;
+
     }
 
     public boolean registrarLetra(char letra) {
+        
         int posicion = buscarLetraDisponible(letra);
+        
 
         if (posicion == -1) {
             return false;
@@ -73,23 +77,24 @@ public class EstructuraPila {
         }
     }
 
-    public void mostrarAlfabeto() {
-        for (char letra = 'A'; letra <= 'Z'; letra++) {
-            System.out.print(letra);
-            if (contiene(letra)) {
-                System.out.print(ROJO+ "*" + RESET);
-            }
-            System.out.print(" ");
+public void mostrarAlfabeto() {
+    for (char letra = 'A'; letra <= 'Z'; letra++) {    
+                   
+            
 
-            if (letra == 'N') {
-                System.out.print("Ñ");
-                if (contiene('Ñ')) {
-                    System.out.print(ROJO + "*" + RESET);
-                }
-                System.out.print(" ");
-            }
+        if (!contiene(letra)) {            
+            System.out.print(letra + "");
+            
+
         }
 
-        System.out.println();
+        if (letra == 'N' && !contiene('Ñ')) {
+            System.out.print("Ñ ");
+        }
     }
+
+    System.out.println();
+}
+
+
 }
