@@ -51,7 +51,7 @@ public class App{
                 System.out.println("Potro "  + nombreUser  + "🐴!!! Recuerda que las palabras son relacionadas con Ing en Sistemas"  + RESET);
                 boolean mostrarMenu = true;
                 while (mostrarMenu) {
-                    
+                    opcionValida = false;
 
 
                     System.out.println("=====================================================================================");
@@ -193,7 +193,14 @@ public class App{
                 System.out.println(VERDE +"5. JUGAR CON PALABRAS PROPIAS"+RESET);
                 System.out.println("=============================================");
 
+                if (!sc.hasNextInt()) {
+                    sc.next();
+                    sc.nextLine();
+                    System.out.println(ROJO +"Selecciona una opción válida." + RESET);
+                    break;
+                }
                 seleccionManual = sc.nextInt();
+                sc.nextLine();
 
                 switch (seleccionManual) {
                     case 1:
@@ -203,10 +210,12 @@ public class App{
                             System.out.println("2. Inglés" + RESET);
                             if (!sc.hasNextInt()) {
                                 sc.next();
+                                sc.nextLine();
                                 System.out.println(ROJO +"Selecciona una opción válida." + RESET);
                                 break;
                             }
                             ingEsp = sc.nextInt();
+                            sc.nextLine();
                             if (ingEsp == 1) {
                                 new palabrasPropias().leerArchivo();
                             } else if (ingEsp == 2) {
@@ -227,6 +236,7 @@ public class App{
                             System.out.println("2. Inglés" + RESET);
                             if (!sc.hasNextInt()) {
                                 sc.next();
+                                sc.nextLine();
                                 System.out.println(ROJO +"Selecciona una opción válida." + RESET);
                                 break;
                             }
@@ -254,12 +264,12 @@ public class App{
                             }
 
                             int cantidadPalabras = sc.nextInt();
+                            sc.nextLine();
                             if (cantidadPalabras <= 0) {
                                 System.out.println("La cantidad debe ser mayor que cero.");
                                 break;
                             }
 
-                            sc.nextLine();
                             for (int i = 1; i <= cantidadPalabras; i++) {
                                 String palabraUsuario;
                                 do {
@@ -285,10 +295,12 @@ public class App{
                             System.out.println("2. Inglés" + RESET);
                             if (!sc.hasNextInt()) {
                                 sc.next();
+                                sc.nextLine();
                                 System.out.println( ROJO +"Selecciona una opción válida." + RESET);
                                 break;
                             }
                             ingEsp = sc.nextInt();
+                            sc.nextLine();
 
                             if (ingEsp == 1) {
                                 new EliminarPalabras().eliminarTodas();
@@ -322,6 +334,7 @@ public class App{
                 System.out.println("2. Inglés" + RESET);
                 if (!sc.hasNextInt()) {
                     sc.next();
+                    sc.nextLine();
                     System.out.println(AZUL +"Selecciona una opción válida." + RESET);
                     break;
                 }
