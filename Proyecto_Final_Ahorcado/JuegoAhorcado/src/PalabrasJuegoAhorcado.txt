@@ -2,19 +2,88 @@ Algoritmo
 Bases de Datos
 Compilador
 Ciberseguridad
-ComunicaciOn de Redes
-Diagrama de Flujo
-Estructura de Datos
-Inteligencia Artificial
-Lenguaje de Programacion (Python, Java, etc.)
-Logica Computacional
-Manejo de Sistema Operativo
-Network
-Programacion Orientada a Objetos (POO)
-Redes Neuronales
-Software Development Life Cycle (SDLC)
-Sistemas Operativos
-Tecnologias Web (HTML, CSS, JavaScript)
-Visualización de Datos
-Almacenamiento de Datos
-Seguridad Informatica
+PROGRAMACION
+ ALGORITMO
+ SISTEMA
+ COMPUTADORA
+ TECLADO
+ PANTALLA
+ PROCESADOR
+ MEMORIA
+ ARCHIVO
+ CARPETA
+ CODIGO
+ VARIABLE
+ METODO
+ CLASE
+ OBJETO
+ ARREGLO
+ MATRIZ
+ PILA
+ COLA
+ NODO
+ GRAFO
+ VERTICE
+ ENLACE
+ DATOS
+ INTERNET
+ SERVIDOR
+ CLIENTE
+ REDES
+ ROUTER
+ SWITCH
+ PROTOCOLO
+ SOFTWARE
+ HARDWARE
+ SISTEMAS
+ JAVA
+ PYTHON
+ LINUX
+ WINDOWS
+ FEDORA
+ CONSOLA
+ TERMINAL
+ COMPILADOR
+ DEPURADOR
+ PROGRAMA
+ PROCESO
+ FUNCION
+ BUCLE
+ CONDICION
+ CADENA
+ CARACTER
+ ENTERO
+ BOOLEANO
+ HERENCIA
+ INTERFAZ
+ PAQUETE
+ LIBRERIA
+ BUSQUEDA
+ ORDENAMIENTO
+ RECURSIVIDAD
+ ESTRUCTURA
+ DIAGRAMA
+ BINARIO
+ DECIMAL
+ LOGICA
+ PRUEBA
+ ERROR
+ USUARIO
+ CONTRASEÑA
+ SEGURIDAD
+ CIFRADO
+ RESPALDO
+ DOMINIO
+ HOSTING
+ NUBE
+ BASEDEDATOS
+ REGISTRO
+ CONSULTA
+ TABLA
+ COLUMNA
+ INDICE
+ MODELO
+ PROYECTO
+ DESARROLLO
+ APLICACION
+ TECNOLOGIA
