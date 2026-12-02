@@ -1,14 +1,19 @@
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ArchivoPalabras {
+    File archivo = new File("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasJuegoAhorcado.txt");
+    File archivo1 = new File("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabras.txt");
+    File archivo2 = new File("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabrasPropias.txt");
+    
 
-    private String nombreArchivo;
+    private final String nombreArchivo;
 
     public ArchivoPalabras(String nombreArchivo) {
         this.nombreArchivo = nombreArchivo;
@@ -45,11 +50,12 @@ public class ArchivoPalabras {
 
     private String[] cargarPalabras() throws IOException {
 
-        int cantidad = contarPalabras();
+        Path rutaArchivo = RutasArchivos.resolver(nombreArchivo);
+        int cantidad = contarPalabras(rutaArchivo);
         String[] palabras = new String[cantidad];
 
         try (BufferedReader lector = Files.newBufferedReader(
-                Paths.get(nombreArchivo),
+                rutaArchivo,
                 StandardCharsets.UTF_8)) {
 
             String linea;
@@ -70,12 +76,12 @@ public class ArchivoPalabras {
         return palabras;
     }
 
-    private int contarPalabras() throws IOException {
+    private int contarPalabras(Path rutaArchivo) throws IOException {
 
         int cantidad = 0;
 
         try (BufferedReader lector = Files.newBufferedReader(
-                Paths.get(nombreArchivo),
+                rutaArchivo,
                 StandardCharsets.UTF_8)) {
 
             String linea;

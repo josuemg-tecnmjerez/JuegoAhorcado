@@ -6,20 +6,21 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Path;
 import java.util.Random;
 
 public class palabrasPropias {
 
     private static final String NOMBRE_ARCHIVO = "palabras.txt";
-    private final String rutaArchivo;
+    private final Path rutaArchivo;
 
     public palabrasPropias() throws IOException {
         this(NOMBRE_ARCHIVO);
     }
 
     public palabrasPropias(String nombreArchivo) throws IOException {
-        this.rutaArchivo = "JuegoAhorcado/src/" + nombreArchivo;
-        File archivo = new File(rutaArchivo);
+        this.rutaArchivo = RutasArchivos.resolver(nombreArchivo);
+        File archivo = rutaArchivo.toFile();
 
         if (!archivo.exists()) {
             archivo.createNewFile();
@@ -147,7 +148,7 @@ public class palabrasPropias {
 
     private void guardarPalabras(String[] palabras) throws IOException {
         try (PrintWriter escritor = new PrintWriter(
-                new FileWriter(rutaArchivo))) {
+                new FileWriter(rutaArchivo.toFile()))) {
             for (int i = 0; i < palabras.length; i++) {
                 escritor.println(palabras[i]);
             }
@@ -189,7 +190,7 @@ public class palabrasPropias {
         String[] palabras = new String[cantidad];
 
         try (BufferedReader lector = new BufferedReader(
-                new FileReader(rutaArchivo))) {
+                new FileReader(rutaArchivo.toFile()))) {
 
             String linea;
             int posicion = 0;
@@ -214,7 +215,7 @@ public class palabrasPropias {
         String[] palabras = new String[cantidad];
 
         try (BufferedReader lector = new BufferedReader(
-                new FileReader(rutaArchivo))) {
+                new FileReader(rutaArchivo.toFile()))) {
             String linea;
             int posicion = 0;
 
@@ -236,7 +237,7 @@ public class palabrasPropias {
         int cantidad = 0;
 
         try (BufferedReader lector = new BufferedReader(
-                new FileReader(rutaArchivo))) {
+                new FileReader(rutaArchivo.toFile()))) {
 
             String linea;
 
@@ -251,6 +252,6 @@ public class palabrasPropias {
     }
 
     public String getNombreArchivo() {
-        return rutaArchivo;
+        return rutaArchivo.toString();
     }
 }

@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import java.util.Arrays;
 import java.util.Locale;
+import java.io.File;
 import java.io.IOException;
 
 
@@ -16,7 +17,9 @@ public class App{
 
 
     public static void main(String[] args) {
-        ArchivoPalabras archivo = new ArchivoPalabras("JuegoAhorcado/src/PalabrasJuegoAhorcado.txt");
+        
+        ArchivoPalabras archivo = new ArchivoPalabras("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasJuegoAhorcado.txt");
+        
         
         Scanner sc = new Scanner(System.in);
         String nombreUser;
@@ -217,9 +220,9 @@ public class App{
                             ingEsp = sc.nextInt();
                             sc.nextLine();
                             if (ingEsp == 1) {
-                                new palabrasPropias().leerArchivo();
+                                new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabras.txt").leerArchivo();
                             } else if (ingEsp == 2) {
-                                new palabrasPropias("PalabrasIngles.txt").leerArchivo();
+                                new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasIngles.txt").leerArchivo();
                             } else {
                                 System.out.println(VERDE + "Selecciona 1 o 2." + RESET);
                             }
@@ -249,10 +252,11 @@ public class App{
 
                             palabrasPropias palabrasUsuario;
                             if (ingEsp == 1) {
-                                palabrasUsuario = new palabrasPropias();
+                                palabrasUsuario = new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabras.txt");
                             } else {
                                 palabrasUsuario =
-                                        new palabrasPropias("PalabrasIngles.txt");
+                                        new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasIngles.txt");
+
                             }
 
                             System.out.print("¿Cuántas palabras quieres agregar? ");
@@ -303,9 +307,9 @@ public class App{
                             sc.nextLine();
 
                             if (ingEsp == 1) {
-                                new EliminarPalabras().eliminarTodas();
+                                new EliminarPalabras("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabras.txt").eliminarTodas();
                             } else if (ingEsp == 2) {
-                                new EliminarPalabras("PalabrasIngles.txt")
+                                new EliminarPalabras("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasIngles.txt")
                                         .eliminarTodas();
                             } else {
                                 System.out.println(VERDE +"Selecciona 1 o 2."+ RESET);
@@ -348,9 +352,9 @@ public class App{
 
                 palabrasPropias archivoUsuario;
                 if (ingEsp == 1) {
-                    archivoUsuario = new palabrasPropias();
+                    archivoUsuario = new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabras.txt");
                 } else {
-                    archivoUsuario = new palabrasPropias("PalabrasIngles.txt");
+                    archivoUsuario = new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasIngles.txt");
                 }
 
         String palabraSecreta = archivoUsuario.elegirPalabra();
@@ -433,7 +437,7 @@ public class App{
         }
 //Si el progreso es igual a palabra secreta enconces ganaste, y si no, perdiste
         if (String.valueOf(progreso).equals(palabraSecreta)) {
-            System.out.println(VERDE + "¡Ganaste🎉!" + nombreUser + "🐴" + RESET);
+            System.out.println(VERDE + "¡Ganaste🎉!"  + nombreUser + "🐴" + RESET);
         } else {
            System.out.println(ROJO + "Se acabaron tus oportunidades." + RESET);
 
