@@ -43,7 +43,9 @@ public class EstructuraPila {
         while (posicion < letrasDisponibles.length) {
             if (letrasDisponibles[posicion] == letra) {
                 
+                
                 return posicion;
+
                 
             }
 
@@ -75,7 +77,7 @@ public class EstructuraPila {
             System.out.println("Ninguna");
         } else {
             while (actual != null) {
-                System.out.print(actual.getLetra() + " ");
+                System.out.print(actual.getLetra() + "-");
                 actual = actual.getSiguiente();
             }
 
@@ -89,12 +91,17 @@ public void mostrarAlfabeto() {
     
     for (char letra = 'A'; letra <= 'Z'; letra++) { 
         
-        //System.out.print(letra);
+    
         
-         if(!contiene(letra)){          
-            System.out.print(letra + " ");                          
-                        
+        //System.out.print(letra);
+         if(!contiene(letra)) {
             
+            System.out.print(letra + " ");
+         }
+         if(contiene(letra)){
+                              
+            
+            System.out.print("-");   
         }
 
     

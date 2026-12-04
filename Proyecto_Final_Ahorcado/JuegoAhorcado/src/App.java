@@ -10,12 +10,19 @@ import java.io.IOException;
 public class App{
     public static final String AZUL = "\u001B[34m";
     public static final String VERDE = "\u001B[32m";
-    
     public static final String AMARILLO  = "\u001B[33m" ; 
     public static final String ROJO = "\u001B[31m"; 
     public static final String RESET = "\u001B[0m";
+    public static void ordenar(String[] args) {
 
 
+        // Generar un vector de 10,000,000
+        //aleatorioArray g = new aleatorioArray();
+        
+        //int[] desordenado = {9,243,1236,2,8,9,4,2,6,7,8,9,8,76,654,3,23,456,7,8,94,1213};
+
+
+    }
     public static void main(String[] args) {
         
         ArchivoPalabras archivo = new ArchivoPalabras("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasJuegoAhorcado.txt");
@@ -53,6 +60,7 @@ public class App{
                 System.out.println(AMARILLO + "Bienvenid@ Potro 🐴🙋‍♂️!!!" + "Al juego del ahorcado, para empezar solo selecciona una opcion" );
                 System.out.println("Potro "  + nombreUser  + "🐴!!! Recuerda que las palabras son relacionadas con Ing en Sistemas"  + RESET);
                 boolean mostrarMenu = true;
+                
                 while (mostrarMenu) {
                     opcionValida = false;
 
@@ -63,7 +71,7 @@ public class App{
                     System.out.println(AMARILLO + "2. Jugar con mis propias palabras▶️" + RESET);
                     System.out.println(ROJO + "3. Salir😰" + RESET);
 
-                    
+
                     
 
                     while(!opcionValida){
@@ -98,6 +106,7 @@ public class App{
         EstructuraPila letrasIntentadas = new EstructuraPila();
         //int vidas = 10;
         oportunidades vidas = new oportunidades();
+        
                 
            
             char[] palabra = palabraSecreta.toCharArray();
@@ -114,19 +123,23 @@ public class App{
                 //Equals. Compara dos elementos, en este casoprogreso y palabra secreta
                 //! INvierte el resultado JUNTANDO TODOS ESTOS SIGNIFICA QUE LA PALABRA AUN NO ESTA COMPLETA
                 //Mientras el jugador tenga vidas y todavía no haya descubierto toda la palabra, seguir jugando."
+                
             while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
                 
                 
                 System.out.println(VERDE + "Palabra: " + String.valueOf(progreso));
                 System.out.println("Vidas restantes: " + vidas.getvidas());
                 System.out.println("Alfabeto (* = ya usada): "  + RESET);
-                letrasIntentadas.mostrarAlfabeto();
+
+                //letrasIntentadas.mostrarAlfabeto();
+                
                 System.out.println(VERDE +"Ingresa una sola letra." + RESET);
                 
 
                 //To upper case, convierte las letras a mayus
                 //Locale.Root Sirve para tener un comportamiento consistente con las letras del sistema
                 String entrada = sc.next().toUpperCase(Locale.ROOT);
+                
 
                 //Character.isLetter(...) Para que solo reciba datos del alfabeto
                 //entrada.length() != 1 DEVUELVE CUANTOS CARACTERES TIENE LA CADENA
@@ -254,8 +267,7 @@ public class App{
                             if (ingEsp == 1) {
                                 palabrasUsuario = new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/palabras.txt");
                             } else {
-                                palabrasUsuario =
-                                        new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasIngles.txt");
+                                palabrasUsuario = new palabrasPropias("/home/josue/Documentos/PROYECTOFINAL_PROGRAMACION/Proyecto_Final_Ahorcado/JuegoAhorcado/src/PalabrasIngles.txt");
 
                             }
 
@@ -391,18 +403,36 @@ public class App{
                 String us = "";
                 //EstructuraPila letrasusadas = new EstructuraPila();
                 String[] letrasusadas = new String[40];
+
+                //j
+                // Burbuja.burbuja(letrasusadas);
                 int contador = 0;
                 EstructuraPila letrasDisponibles = new EstructuraPila();
-                
+                String[] ordenadas = new String[40];
                 int letrasDisponibles1 = 27;
+                //ordenar vector letras disponibles CON burbuj
+                
+
+                
+                
+
+
+
+
+
                 while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){   
                     
+                    Burbuja.burbuja(letrasusadas, contador);
+                    System.out.println(AZUL +"Palabra: " + String.valueOf(progreso) + RESET);
+                    
+                                   
+                    System.out.println("Letras ingresadas: "+ Arrays.toString(Arrays.copyOf(letrasusadas, contador)));
+                    
 
-                    System.out.println(AZUL +"Palabra: " + String.valueOf(progreso) + RESET);                
-                    System.out.println("Letras ingresadas: "+ Arrays.toString(Arrays.copyOf(letrasusadas, contador)));   //    System.out.println(letrasusadas);
                     System.out.println(AZUL + "Ingresa una sola letra."+ RESET);
                     
                     letrasIntentadas.mostrarAlfabeto();
+                    
                     System.out.println("Total letras sobrantes; " + letrasDisponibles1);
                     System.out.println(ROJO +"Vidas restantes: " + vidas.getvidas() + RESET);
                     System.out.println("Ingresa letra; ");
@@ -411,10 +441,10 @@ public class App{
                     //Locale.Root Sirve para tener un comportamiento consistente con las letras del sistema
                     boolean yausada = false;
                     String entrada = sc.next().toUpperCase(Locale.ROOT);
-                for(int i = 0; i < contador; i++) {
-                    if(letrasusadas[i].equals(entrada)){
-                    yausada = true;
-                    break; 
+                    for(int i = 0; i < contador; i++) {
+                        if(letrasusadas[i].equals(entrada)){
+                        yausada = true;
+                        break; 
                 }   
 
                 }
@@ -447,6 +477,7 @@ public class App{
             continue;
             }
            char letra = entrada.charAt(0);//Funcion que guarda los caracteres para saber si estan bien
+           
             if (!letrasIntentadas.registrarLetra(letra)) {
                 if (letrasIntentadas.contiene(letra)) {
                     System.out.println(AZUL +"Ya intentaste esa letra." + RESET);
@@ -455,6 +486,7 @@ public class App{
                 }
                 continue;
             }
+            
 
 
 
@@ -468,24 +500,27 @@ public class App{
                     encontrada = true; //Indica que la letra si aparecio al menos una vez
                 }
             }
+
             if (encontrada) {
                 System.out.println(AZUL + "✅ La letra '" + letra + "' sí está en la palabra." + RESET);
             } else {
                 vidas.perderVida();//Nos resta vidas
                 
-                System.out.println("\u001B[31mEl caracter es incorrecto vuelve a intentarlo\u001B[0m❌");
+                System.out.println(ROJO + "El caracter es incorrecto vuelve a intentarlo❌" + RESET);
 
             }
         }
+        
 //Si el progreso es igual a palabra secreta enconces ganaste, y si no, perdiste
         if (String.valueOf(progreso).equals(palabraSecreta)) {
             System.out.println(VERDE + "¡Ganaste🎉!"  + nombreUser + "🐴" + RESET);
+            //Preguntar si quiere jugar de nuevo
         } else {
            System.out.println(ROJO + "Se acabaron tus oportunidades." + RESET);
-
-
-
         }
+
+
+
 
            
                             
@@ -540,7 +575,9 @@ public class App{
                     }
                 }
                 }
-            }}
+                
+    }
+}
 
 
 
