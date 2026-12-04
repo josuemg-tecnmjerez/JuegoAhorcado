@@ -388,24 +388,58 @@ public class App{
                 //! INvierte el resultado JUNTANDO TODOS ESTOS SIGNIFICA QUE LA PALABRA AUN NO ESTA COMPLETA
                 
                 //Mientras el jugador tenga vidas y todavía no haya descubierto toda la palabra, seguir jugando."
-                String us="";
-                while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){
+                String us = "";
+                //EstructuraPila letrasusadas = new EstructuraPila();
+                String[] letrasusadas = new String[40];
+                int contador = 0;
+                EstructuraPila letrasDisponibles = new EstructuraPila();
                 
-                System.out.println(AZUL +"Palabra: " + String.valueOf(progreso) + RESET);
-                System.out.println(ROJO +"Vidas restantes: " + vidas.getvidas() + RESET);
-                System.out.println(AZUL +"Alfabeto  ya usado '*'': "+ RESET);
-                System.out.println("Letras ingresadas: "+us);
-                System.out.println("Letras disponibles");
-                letrasIntentadas.mostrarAlfabeto();
+                int letrasDisponibles1 = 27;
+                while(vidas.getvidas()>0 && !String.valueOf(progreso).equals(palabraSecreta)){   
+                    
+
+                    System.out.println(AZUL +"Palabra: " + String.valueOf(progreso) + RESET);                
+                    System.out.println("Letras ingresadas: "+ Arrays.toString(Arrays.copyOf(letrasusadas, contador)));   //    System.out.println(letrasusadas);
+                    System.out.println(AZUL + "Ingresa una sola letra."+ RESET);
+                    
+                    letrasIntentadas.mostrarAlfabeto();
+                    System.out.println("Total letras sobrantes; " + letrasDisponibles1);
+                    System.out.println(ROJO +"Vidas restantes: " + vidas.getvidas() + RESET);
+                    System.out.println("Ingresa letra; ");
+                    letrasDisponibles1--;
+                    //To upper case, convierte las letras a mayus
+                    //Locale.Root Sirve para tener un comportamiento consistente con las letras del sistema
+                    boolean yausada = false;
+                    String entrada = sc.next().toUpperCase(Locale.ROOT);
+                for(int i = 0; i < contador; i++) {
+                    if(letrasusadas[i].equals(entrada)){
+                    yausada = true;
+                    break; 
+                }   
+
+                }
+                
+                // 1. Comparar si la entrada ya está en el arreglo
+                // 2. Si ya se usó, avisar y repetir el turno
+                    if(yausada){
+                        System.out.println("Esta letra ya se uso");
+                        continue;
+
+
+                }
+                    if(contador < letrasusadas.length){
+                        letrasusadas[contador] = entrada;
+                        contador++;
+
+
+                }
+
                 
 
-                System.out.println(AZUL + "Ingresa una sola letra."+RESET);
-                
 
-                //To upper case, convierte las letras a mayus
-                //Locale.Root Sirve para tener un comportamiento consistente con las letras del sistema
-                String entrada = sc.next().toUpperCase(Locale.ROOT);
-                us+=entrada;
+                
+                
+                
                 //Character.isLetter(...) Para que solo reciba datos del alfabeto
                 //entrada.length() != 1 DEVUELVE CUANTOS CARACTERES TIENE LA CADENA
             if (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
@@ -421,6 +455,7 @@ public class App{
                 }
                 continue;
             }
+
 
 
             //Si la letra encontrada es incorrecta que mande un false a
